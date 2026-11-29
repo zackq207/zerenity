@@ -390,6 +390,49 @@
   .cd .btn-solid:hover, .cd .btn-solid:focus-visible{background:var(--cream); color:var(--indigo-deep); border-color:var(--indigo);}
 
   /* ---------- FOOTER ---------- */
+  /* ---------- SHARE ---------- */
+  .share{
+    background:var(--cream);
+    color:var(--ink);
+    padding:72px 0;
+    border-top:1px solid rgba(28,24,48,0.10);
+  }
+  .share-inner{
+    max-width:860px; margin:0 auto;
+    display:flex; gap:32px; align-items:center; flex-wrap:wrap;
+  }
+  .share-img{
+    width:170px; max-width:100%; border-radius:14px;
+    border:1px solid rgba(28,24,48,0.10);
+    box-shadow:0 12px 30px -18px rgba(24,20,51,0.55);
+  }
+  .share-text{ flex:1 1 320px; }
+  .share-text h2{
+    font-size:clamp(1.5rem,2.4vw,2rem);
+    margin:6px 0 10px;
+  }
+  .share-text p{ margin:0 0 18px; max-width:46ch; }
+  .share-btns{ display:flex; gap:12px; flex-wrap:wrap; }
+  .share-btns .btn{
+    font-size:0.78rem;
+    padding:12px 22px;
+    border-color:var(--ink);
+  }
+  .btn-wa{
+    background:#25D366; border-color:#25D366; color:#08331b;
+  }
+  .btn-wa:hover, .btn-wa:focus-visible{
+    background:#1FBE5A; border-color:#1FBE5A; color:#08331b;
+  }
+  .btn-ink{ background:var(--ink); border-color:var(--ink); color:var(--cream); }
+  .btn-ink:hover, .btn-ink:focus-visible{ background:var(--indigo); border-color:var(--indigo); color:var(--cream); }
+  .btn-ghost{ color:var(--ink); }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ background:var(--ink); color:var(--cream); }
+  @media (max-width:640px){
+    .share{ padding:56px 0; }
+    .share-img{ width:120px; }
+  }
+
   footer{
     background:var(--ink);
     color:var(--cream);
@@ -561,6 +604,24 @@
   </div>
 </section>
 
+<section class="share" id="share">
+  <div class="wrap">
+    <div class="share-inner">
+      <img class="share-img" id="zer-share-img" src="https://zerenity.redeyezack.co.uk/zerenity_og.jpg" alt="Zerenity EP cover" loading="lazy">
+      <div class="share-text">
+        <p class="eyebrow">Share this page</p>
+        <h2>Send it to a friend, or post it in your WhatsApp groups.</h2>
+        <p>They will see the EP cover and this description: &ldquo;An instrumental EP by RedEyeZack. Be good to yourself &mdash; fifteen minutes for gentle movement and deep stillness.&rdquo;</p>
+        <div class="share-btns">
+          <a class="btn btn-wa" id="zer-share-wa" href="https://wa.me/?text=Zerenity%20%E2%80%94%20RedEyeZack%20https%3A%2F%2Fzerenity.redeyezack.co.uk%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a class="btn btn-ink" id="zer-share-mail" href="mailto:?subject=Zerenity%20%E2%80%94%20RedEyeZack&amp;body=I%20thought%20you%20would%20like%20this%3A%20https%3A%2F%2Fzerenity.redeyezack.co.uk%2F">Share by email</a>
+          <a class="btn btn-ghost" id="zer-share-copy" href="#share">Copy link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-mark">RedEyeZack</div>
@@ -571,6 +632,27 @@
     <p class="fine">Zerenity &mdash; composed &amp; produced by RedEyeZack. Photography: Pepi Martinez. Graphic design: Walter Mantegazza.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var wa=document.getElementById("zer-share-wa"); if(!wa){return;}
+  var url="https://zerenity.redeyezack.co.uk/";
+  var title="Zerenity \u2014 RedEyeZack";
+  var msg=title+" "+url;
+  wa.href="https://wa.me/?text="+encodeURIComponent(msg);
+  var mail=document.getElementById("zer-share-mail");
+  mail.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent("I thought you would like this: "+url);
+  var c=document.getElementById("zer-share-copy");
+  c.addEventListener("click",function(e){
+    e.preventDefault();
+    try{ navigator.clipboard.writeText(url); c.textContent="Link copied"; }catch(x){}
+  });
+  function track(m){ try{ if(window.gtag){ window.gtag("event","share",{method:m,content_type:"page",item_id:location.pathname}); } }catch(x){} }
+  wa.addEventListener("click",function(){ track("whatsapp"); });
+  mail.addEventListener("click",function(){ track("email"); });
+  c.addEventListener("click",function(){ track("copy_link"); });
+})();
+</script>
 
 </body>
 </html>
