@@ -402,7 +402,7 @@
     display:flex; gap:32px; align-items:center; flex-wrap:wrap;
   }
   .share-img{
-    width:170px; max-width:100%; border-radius:14px;
+    width:260px; max-width:100%; height:auto; border-radius:14px;
     border:1px solid rgba(28,24,48,0.10);
     box-shadow:0 12px 30px -18px rgba(24,20,51,0.55);
   }
@@ -430,7 +430,7 @@
   .btn-ghost:hover, .btn-ghost:focus-visible{ background:var(--ink); color:var(--cream); }
   @media (max-width:640px){
     .share{ padding:56px 0; }
-    .share-img{ width:120px; }
+    .share-img{ width:100%; max-width:320px; }
   }
 
   footer{
@@ -607,7 +607,7 @@
 <section class="share" id="share">
   <div class="wrap">
     <div class="share-inner">
-      <img class="share-img" id="zer-share-img" src="https://zerenity.redeyezack.co.uk/zerenity_og.jpg" alt="Zerenity EP cover" loading="lazy">
+      <img class="share-img" id="zer-share-img" src="https://zerenity.redeyezack.co.uk/zerenity_og.jpg" alt="Zerenity EP cover" width="260" height="137">
       <div class="share-text">
         <p class="eyebrow">Share this page</p>
         <h2>Send it to a friend, or post it in your WhatsApp groups.</h2>
