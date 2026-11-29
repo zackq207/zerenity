@@ -172,10 +172,14 @@
     .wordmark{ justify-self:center; }
     .hero-cover{
       grid-row:auto;
-      order:0;
+      order:3;
       max-width:340px;
       margin:34px auto 0;
     }
+    .hero-eyebrow{ order:1; }
+    .wordmark{ order:2; }
+    .tagline{ order:4; }
+    .hero-cta{ order:5; }
   }
 
   .hero-eyebrow{
@@ -383,14 +387,22 @@
   }
   @media (max-width:800px){ .cd-grid{grid-template-columns:1fr;} }
 
-  .cd-visual{
-    aspect-ratio:1;
-    border-radius:6px;
-    width:100%;
-    height:auto;
-    display:block;
-    position:relative;
-    box-shadow:0 30px 60px -26px rgba(24,20,51,0.65), 0 0 0 1px rgba(24,20,51,0.12);
+  .cd-sleeves{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .cd-sleeves img{
+    width:100%; height:auto; display:block;
+    border-radius:4px;
+    box-shadow:0 18px 40px -22px rgba(24,20,51,0.7), 0 0 0 1px rgba(24,20,51,0.10);
+  }
+  .cd-caption{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    line-height:1.6;
+    margin-top:16px;
+    opacity:0.72;
   }
 
   .cd h2{
@@ -607,7 +619,15 @@
 
 <section class="cd" id="cd">
   <div class="wrap cd-grid">
-    <img class="cd-visual" src="zerenity-cover.jpg" alt="Zerenity CD cover" width="715" height="709">
+    <div>
+      <div class="cd-sleeves">
+        <img src="zerenity-sleeve-1.jpg" alt="Hand-made sleeve: painted elephant in a gold and maroon frame" width="800" height="800" loading="lazy">
+        <img src="zerenity-sleeve-2.jpg" alt="Hand-made sleeve: painted paisley in red, green and blue" width="800" height="800" loading="lazy">
+        <img src="zerenity-sleeve-3.jpg" alt="Hand-made sleeve: silver paisley with a painted hand of Fatima" width="800" height="800" loading="lazy">
+        <img src="zerenity-sleeve-4.jpg" alt="Hand-made sleeve: gold filigree paisley on a checked ground" width="800" height="800" loading="lazy">
+      </div>
+      <p class="cd-caption">Four of the hand-made sleeves. Each CD is wrapped in its own sleeve, made by hand one at a time &mdash; no two are the same.</p>
+    </div>
     <div>
       <p class="eyebrow">Limited physical run</p>
       <h2>A CD made by hand, for a record built on stillness.</h2>
