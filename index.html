@@ -146,7 +146,24 @@
 
   .hero-inner{
     position:relative; z-index:1;
-    text-align:center;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:64px;
+    align-items:center;
+    text-align:left;
+  }
+  .hero-copy{ max-width:34rem; }
+  .hero-cover{
+    position:relative;
+    width:100%;
+    display:block;
+    border-radius:6px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.75), 0 0 0 1px rgba(246,243,234,0.10);
+  }
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; gap:40px; text-align:center; }
+    .hero-copy{ max-width:none; }
+    .hero-cover{ max-width:360px; margin:0 auto; }
   }
 
   .hero-eyebrow{
@@ -158,7 +175,7 @@
     font-family:'Big Shoulders Display', sans-serif;
     font-weight:800;
     line-height:0.82;
-    font-size:clamp(3.2rem, 13vw, 8.5rem);
+    font-size:clamp(3rem, 7vw, 5.4rem);
     letter-spacing:0.01em;
     display:inline-block;
     border:3px solid var(--rose);
@@ -171,18 +188,20 @@
     font-weight:400;
     font-size:clamp(1.05rem, 2.4vw, 1.4rem);
     max-width:32ch;
-    margin:34px auto 0;
+    margin:34px 0 0;
     color:var(--cream);
     opacity:0.92;
   }
+  @media (max-width:900px){ .tagline{ margin:34px auto 0; } }
 
   .hero-cta{
     margin-top:44px;
     display:inline-flex;
     gap:16px;
     flex-wrap:wrap;
-    justify-content:center;
+    justify-content:flex-start;
   }
+  @media (max-width:900px){ .hero-cta{ justify-content:center; } }
 
   .btn{
     font-family:'IBM Plex Mono', monospace;
@@ -354,29 +373,12 @@
 
   .cd-visual{
     aspect-ratio:1;
-    border-radius:20px;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(224,127,166,0.5), transparent 55%),
-      radial-gradient(circle at 70% 75%, rgba(36,31,68,0.55), transparent 55%),
-      linear-gradient(135deg, var(--indigo) 0%, var(--sage) 100%);
+    border-radius:6px;
+    width:100%;
+    height:auto;
+    display:block;
     position:relative;
-    box-shadow:0 24px 50px -20px rgba(24,20,51,0.5);
-  }
-  .cd-visual::after{
-    content:"ZERENITY";
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:'Big Shoulders Display', sans-serif;
-    font-weight:800;
-    color:var(--cream);
-    border:3px solid var(--cream);
-    margin:18%;
-    font-size:clamp(1.1rem, 3vw, 1.6rem);
-    text-align:center;
-    letter-spacing:0.03em;
+    box-shadow:0 30px 60px -26px rgba(24,20,51,0.65), 0 0 0 1px rgba(24,20,51,0.12);
   }
 
   .cd h2{
@@ -497,13 +499,16 @@
     <div class="breath-ring r3"></div>
   </div>
   <div class="wrap hero-inner">
-    <p class="eyebrow hero-eyebrow">An instrumental EP by RedEyeZack</p>
-    <h1 class="wordmark">ZERENITY</h1>
-    <p class="tagline">Be good to yourself &mdash; take fifteen minutes for gentle movement and deep stillness.</p>
-    <div class="hero-cta">
-      <a class="btn btn-solid" href="javascript:void(0)" onclick="document.getElementById(&#39;listen&#39;).scrollIntoView({behavior:&#39;smooth&#39;});return false;">Listen to the EP</a>
-      <a class="btn btn-outline" href="javascript:void(0)" onclick="document.getElementById(&#39;teachers&#39;).scrollIntoView({behavior:&#39;smooth&#39;});return false;">For yoga teachers</a>
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">An instrumental EP by RedEyeZack</p>
+      <h1 class="wordmark">ZERENITY</h1>
+      <p class="tagline">Be good to yourself &mdash; take fifteen minutes for gentle movement and deep stillness.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="javascript:void(0)" onclick="document.getElementById(&#39;listen&#39;).scrollIntoView({behavior:&#39;smooth&#39;});return false;">Listen to the EP</a>
+        <a class="btn btn-outline" href="javascript:void(0)" onclick="document.getElementById(&#39;teachers&#39;).scrollIntoView({behavior:&#39;smooth&#39;});return false;">For yoga teachers</a>
+      </div>
     </div>
+    <img class="hero-cover" src="zerenity-cover.jpg" alt="Zerenity EP cover: a meditating figure in green and violet, with the title ZERENITY in a pink frame" width="715" height="709">
   </div>
 </header>
 
@@ -590,7 +595,7 @@
 
 <section class="cd" id="cd">
   <div class="wrap cd-grid">
-    <div class="cd-visual"></div>
+    <img class="cd-visual" src="zerenity-cover.jpg" alt="Zerenity CD cover" width="715" height="709">
     <div>
       <p class="eyebrow">Limited physical run</p>
       <h2>A CD made by hand, for a record built on stillness.</h2>
